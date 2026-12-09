@@ -110,11 +110,11 @@ const STOPS=[
   h:`<p>Toute l'équipe porte la même tenue : un style <b>chic mais décontracté</b>, du luxe discret, sans logo voyant.</p><ul><li><b>Chemise en lin à col cubain</b> crème, petit palmier brodé sur le cœur</li><li><b>Badge prénom en laiton</b> sur la poitrine</li><li><b>Tablier de taille court</b> en toile terracotta, noué par une lanière en cuir caramel</li><li><b>Pantalon large en lin</b> beige et baskets en cuir blanc</li></ul>`}
 ];
 const TEAM=[
- {n:'Hilo',r:'Associée · bar et boissons',d:'Crée et prépare les boissons fruitées et exotiques, gère les stocks de fruits.',stop:1},
+ {n:'Hilo',r:'Associée · communication et développement',d:"Réseaux sociaux, événements et choix du lieu d'implantation.",stop:5},
  {n:'Anta',r:'Associée · pâtisserie et desserts',d:'Prépare chaque jour les desserts et compose la vitrine.',stop:2},
  {n:'Mohamed',r:'Associé · finances et administration',d:'Suit les comptes, la trésorerie, les fournisseurs et les démarches administratives. Il accueille aussi les clients à l\'entrée.',stop:0},
  {n:'Aminata M.',r:'Associée · salle et service',d:'Accueille, conseille et sert les clients en salle.',stop:3},
- {n:'Aminata S.',r:'Associée · communication et développement',d:"Réseaux sociaux, événements et choix du lieu d'implantation.",stop:5}
+ {n:'Aminata S.',r:'Associée · bar et boissons',d:'Crée et prépare les boissons fruitées et exotiques, gère les stocks de fruits.',stop:1}
 ];
 const TEAMLINE='<p><b>L\'équipe :</b> 5 associés fondateurs, chacun avec sa spécialité : '+TEAM.map(p=>p.n+' ('+p.r.split(' · ')[1]+')').join(', ')+'.</p>';
 const WT6=`<p>En hiver, la tenue garde la même coupe, dans les couleurs chaudes de la saison.</p><ul><li><b>Chemise bordeaux</b> à col cubain, palmier brodé, sur un <b>sous-pull bordeaux à manches longues</b></li><li><b>Badge prénom en laiton</b> sur la poitrine</li><li><b>Tablier de taille couleur chocolat</b>, noué à la taille</li><li><b>Pantalon noir</b> et baskets en cuir blanc</li></ul>`;
@@ -212,7 +212,7 @@ const AVW={hilo:'data:image/webp;base64,UklGRgCGAABXRUJQVlA4WAoAAAAQAAAAMQEAgwMA
 const AVSZ={hilo:[306,900],anta:[308,900],mohamed:[303,900],aminata_m:[306,900],aminata_s:[282,900]};
 let SHADOW;
 function staff(W){people=[];if(!SHADOW)SHADOW=ctex(128,128,(g)=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(0,0,0,.45)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,128,128)});
- const L=[{i:0,k:'hilo',n:'Hilo',x:.55,z:-1.62,h:1.66},{i:1,k:'anta',n:'Anta',x:-8.25,z:-.7,h:1.68},{i:2,k:'mohamed',n:'Mohamed',x:-1.15,z:4.5,h:1.77},{i:3,k:'aminata_m',n:'Aminata M.',x:6.25,z:-3.75,h:1.67},{i:4,k:'aminata_s',n:'Aminata S.',x:-7.1,z:6.7,h:1.66}];
+ const L=[{i:0,k:'hilo',n:'Hilo',x:-7.1,z:6.7,h:1.66},{i:1,k:'anta',n:'Anta',x:-8.25,z:-.7,h:1.68},{i:2,k:'mohamed',n:'Mohamed',x:-1.15,z:4.5,h:1.77},{i:3,k:'aminata_m',n:'Aminata M.',x:6.25,z:-3.75,h:1.67},{i:4,k:'aminata_s',n:'Aminata S.',x:.55,z:-1.62,h:1.66}];
  L.forEach(o=>{const [pw,ph]=AVSZ[o.k],w=o.h*pw/ph;const tx=new T.TextureLoader().load((W?AVW:AV)[o.k]);tx.encoding=T.sRGBEncoding;tx.anisotropy=8;
   const g=new T.PlaneGeometry(w,o.h);g.translate(0,o.h/2,0);
   const m=new T.Mesh(g,new T.MeshBasicMaterial({map:tx,alphaTest:.45,color:W?'#e6d2c4':'#f6eadf',side:T.DoubleSide}));m.position.set(o.x,0,o.z);m.userData={i:o.i,ph:rnd(0,6)};scene.add(m);people.push(m);
